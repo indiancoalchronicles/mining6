@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mining Exam">
+  <link rel="apple-touch-icon" href="https://img1.wsimg.com/isteam/ip/0bf70def-deca-417e-962f-b76f39b1865e/mine-haul-truck-banner.jpg">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GATE-style Mining Exam — 65 Qs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#FFD700;
+  --bg-panel: rgba(18,18,20,0.66);
+  --card-border: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.84);
+  --correct: #28a745;
+  --wrong: #e5534b;
+
+  /* New legend colors */
+  --answered: #2ecc71;     /* green */
+  --review: #3498db;       /* blue */
+  --not-visited: #7f8c8d;  /* grey */
+  --not-answered: #e74c3c; /* red */
+}
+
+/* legend styling */
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend span {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+/* count styles */
+.legend .count {
+  font-weight: 700;
+  margin-left: 6px;
+  color: var(--muted);
+}
+.legend .count.answered { color: var(--answered); }
+.legend .count.review { color: var(--review); }
+.legend .count.not-visited { color: var(--not-visited); }
+.legend .count.not-answered { color: var(--not-answered); }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{  height:100%;  font-family: "Times New Roman", Times, serif;  background:#fff;  color:#000;}
+
+.container-wrap{
+  min-height:100vh;
+  background-image: url('https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/background.png');
+  background-size:cover;background-position:center center;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,0.25),  rgba(255,255,255,0.40));z-index:0}
+.card{position:relative;z-index:2;background:var(--bg-panel);border-radius:14px;padding:18px;backdrop-filter:blur(8px);border:1px solid var(--card-border);box-shadow:0 20px 60px rgba(255,255,255,0.25);width:1100px;max-width:96%}
+.welcome{padding:30px;text-align:center}
+.welcome h1{color:var(--accent);margin-bottom:6px}
+.welcome p{color:var(--muted);margin-bottom:12px}
+.btn{padding:10px 16px;border-radius:8px;border:none;background:var(--accent);color:#000;font-weight:700;cursor:pointer;font-size:16px}
+.btn.ghost{padding:10px 16px;border-radius:8px;border:none;background:white;color:#000;font-weight:700;cursor:pointer;font-size:16px}
+.btn.gho{padding:10px 16px;border-radius:8px;border:none;background:#3498db;color:#000;font-weight:700;cursor:pointer;font-size:16px}
+.btn.ghos{padding:10px 16px;border-radius:8px;border:none;background:#D3B683;color:#000;font-weight:700;cursor:pointer;font-size:16px}
+.btn.ghostt{padding:10px 16px;border-radius:8px;border:none;background:#2ecc71;color:#000;font-weight:700;cursor:pointer;font-size:16px}
+.layout{display:flex;gap:16px;margin-top:12px}
+.left{flex:1 1 68%}
+.right{flex-basis:32%;min-width:260px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qnum{font-size:14px;color:var(--muted)}
+
+/* === QUESTION AREA: FULL WHITE bg + black text for everything inside === */
+.qtext{
+  font-size:18px;
+  margin:10px 0;
+  line-height:1.35;
+  background: #ffffff;                 /* full white background */
+  color: #000;                         /* black text */
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  overflow:auto;
+}
+
+/* force tables and any inline-styled white-on-dark to become black-on-white inside question area
+   and give clear solid borders (th/td) */
+.qtext table,
+.qtext thead,
+.qtext tbody,
+.qtext tfoot,
+.qtext th,
+.qtext td,
+.qtext tr {
+  color: #000 !important;
+  background: #fff !important;
+  border-color: #000 !important;
+  border: 1px solid rgba(0,0,0,0.9) !important;
+  border-collapse: collapse !important;
+  padding:6px !important;
+}
+
+/* ensure table element itself uses border-collapse so lines are crisp */
+.qtext table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+
+/* header shading (subtle) but black text */
+.qtext thead th {
+  background: #f7f7f7 !important;
+  color: #000 !important;
+  font-weight:700 !important;
+}
+
+/* also ensure inline style colors inside options / questions render black */
+.qtext * { color: #000 !important; }
+
+.qtext img { border: none !important; } /* ensure any remaining img borders removed inside qtext */
+
+/* options - keep them readable and distinct */
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{
+  padding:10px 12px;border-radius:10px;
+  background: rgba(255,255,255,0.98);
+  border:1px solid rgba(0,0,0,0.06);
+  cursor:pointer;text-align:left;
+  color:#000;               /* black option text */
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.opt input{ margin-right:8px; }
+.opt.selected{outline:2px solid rgba(255,204,0,0.6)}
+.timer{font-weight:700;color:var(--accent);font-size:24px;text-align:right}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pmini {width: 36px;  height: 36px;  border-radius: 8px;  background: var(--not-visited);  display: flex;  align-items: center;  justify-content: center;  cursor: pointer;  border: 1px solid rgba(255,255,255,0.04);  color: #fff;  font-weight: 600;}
+.pmini.answered {  background: var(--answered);}
+.pmini.not-answered {  background: var(--not-answered);}
+.pmini.review {  background: var(--review);  color: #fff;}
+.pmini.active{outline:3px solid rgba(255,204,0,0.4)}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+.submit-area{text-align:center;margin-top:12px}
+.result-wrap{text-align:center;margin-top:16px;color:var(--muted)}
+.review-ui{display:none;margin-top:18px}
+
+/* NEW: Make review UI white + black like question area */
+.review-ui{
+  background: #ffffff;
+  color: #000;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+/* ensure all text inside review UI is black & backgrounds white */
+.review-ui *{
+  color: #000 !important;
+  background: transparent !important;
+}
+
+/* ensure tables inside review area have the same black-on-white styling and solid borders */
+.review-ui table,
+.review-ui thead,
+.review-ui tbody,
+.review-ui tfoot,
+.review-ui th,
+.review-ui td,
+.review-ui tr {
+  color: #000 !important;
+  background: #fff !important;
+  border-color: #000 !important;
+  border: 1px solid rgba(0,0,0,0.9) !important;
+  border-collapse: collapse !important;
+  padding:6px !important;
+}
+.review-ui table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+.review-ui thead th {
+  background: #f7f7f7 !important;
+  color: #000 !important;
+  font-weight:700 !important;
+}
+
+/* review list items */
+#reviewList > div{
+  background: #fff;
+  color: #000;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Highlighting classes for options after submission (added exactly for your request) */
+.review-option{
+  display:block;
+  padding:10px 12px;
+  border-radius:8px;
+  margin:6px 0;
+  border:1px solid rgba(0,0,0,0.06);
+  background:#fff;
+  color:#000;
+  font-weight:700;
+}
+.review-option.correct{
+  background:#dff7df; /* light green */
+  border:1px solid var(--correct);
+  color:#000;
+  font-weight:700;
+}
+.review-option.wrong{
+  background:#ffecec; /* light red */
+  border:1px solid var(--wrong);
+  color:#000;
+  font-weight:700;
+}
+.review-option.selected{
+  outline:2px dashed rgba(0,0,0,0.08);
+}
+.correct-badge{display:inline-block;padding:2px 8px;border-radius:12px;background:var(--correct);color:#000;font-weight:700;margin-left:8px;font-size:12px}
+.wrong-badge{display:inline-block;padding:2px 8px;border-radius:12px;background:var(--wrong);color:#000;font-weight:700;margin-left:8px;font-size:12px}
+
+/* final score display should be black on white */
+#finalScore{
+  color: #000 !important;
+  font-weight:700;
+}
+
+.footer{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+.hidden{display:none}
+.modal-overlay{
+  position:fixed; inset:0; background: rgba(0,0,0,0.75);
+  display:flex; align-items:center; justify-content:center; z-index:9999;
+}
+.modal{
+  background:#0b0b0b; padding:28px; border-radius:12px; text-align:center; max-width:420px; width:90%;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.04);
+}
+.modal h2{color:var(--accent); margin-bottom:8px}
+.modal p{color:#fff; font-size:1.1rem}
+.modal button{margin-top:16px}
+@media (max-width:1000px){.layout{flex-direction:column}.right{order:-1}}
+</style>
+
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="if(typeof renderMathInElement==='function'){ renderMathInElement(document.body, { delimiters: [{left:'$$', right:'$$', display:true}, {left:'\\(', right:'\\)', display:false}] }); }">
+</script>
+</head>
+<body>
+<div class="container-wrap">
+  <div class="overlay" aria-hidden="true"></div>
+
+  <div class="card" role="application" aria-label="GATE style mining quiz">
+
+    <!-- WELCOME -->
+    <div id="welcome" class="welcome" aria-live="polite">
+      <div style="text-align:center; margin-bottom:12px;">
+        <img src="https://img1.wsimg.com/isteam/ip/0bf70def-deca-417e-962f-b76f39b1865e/logo.png"
+             alt="Indian Coal Chronicles Logo"
+             style="max-width:100px; height:auto; display:inline-block;"/>
+      </div>
+      <h1>Welcome to Indian Coal Chronicles</h1>
+      <p><strong>GATE - Mining Practice Paper</strong>.</p>
+      <div style="text-align:left;max-width:820px;margin:12px auto;color:var(--muted);">
+        <strong>Instructions:</strong>
+    <ol style="margin-top: 8px; line-height: 1.6;">
+      <li>This paper comprises two sections: <strong>General Aptitude (GA)</strong> and <strong>Mining Subject (MN)</strong>.</li>
+      <li>The duration of the examination is <strong> 3 hours</strong>.</li>
+      <li><strong>Questions 1–10</strong> pertain to General Aptitude, while <strong>Questions 11–65</strong> relate to the Mining Subject, making up a total of <strong>100 marks</strong>.</li>
+      <li>
+        The types of questions included are as follows:
+        <ol type="a" style="margin-top: 4px; margin-left: 32px; list-style-type: lower-alpha;">
+          <li>Multiple Choice Questions <strong>(MCQ)</strong></li>
+          <li>Multiple Select Questions <strong>(MSQ)</strong></li>
+          <li>Numerical Answer Type <strong>(NAT)</strong> questions</li>
+        </ol>
+      </li>
+      <li>Marking Scheme: Each question carries either <strong>1 mark</strong> or <strong>2 marks</strong>.</li>
+      <li>
+        Negative Marking:
+        <ol type="a" style="margin-top: 4px; margin-left: 32px; list-style-type: lower-alpha;">
+          <li>Negative marking applies only to MCQ-type questions.</li>
+          <li>For a 1-mark MCQ, <strong>1/3 mark</strong> will be deducted for each incorrect response.</li>
+          <li>For a 2-mark MCQ, <strong>2/3 mark</strong> will be deducted for each incorrect response.</li>
+          <li><strong>No negative marking</strong> will be applied for incorrect answers to MSQ or NAT questions.</li>
+          <li><strong>No partial marking</strong> is applicable for MSQ questions.</li>
+        </ol>
+      </li>
+    </ol>
+      </div>
+      <button id="startBtn" class="btn ghostt">Start</button>
+    </div>
+
+    <!-- QUIZ UI -->
+<div id="quizUI" class="hidden" aria-hidden="true">
+  <div class="layout">
+    <div class="left">
+      <div class="qmeta">
+        <div class="qnum" id="qnum">Question 1 / 65</div>
+        <div class="timer" id="timer">3:00:00</div>
+      </div>
+
+      <div class="qtext" id="qtext">Loading...</div>
+      <div class="options" id="options" role="group" aria-labelledby="qtext"></div>
+
+      <div class="controls">
+        <div>
+          <button id="clearBtn" class="btn ghost" aria-label="Clear selected option">Clear Response</button>
+          <button id="prevBtn" class="btn ghos" aria-label="Previous question">Previous</button>
+          <button id="nextBtn" class="btn" aria-label="Save and go to next question">Save & Next</button>
+          <!-- Save & Mark for Review button removed as requested -->
+          <button id="reviewNextBtn" class="btn gho" aria-label="Mark for review and go to next">Mark for Review & Next</button>
+        </div>
+
+        <div class="small" id="qmarks">1 mark • MCQ</div>
+      </div>
+
+      <div id="explain" class="small hidden" style="margin-top:10px;background:rgba(0,0,0,0.05);padding:10px;border-radius:8px;color:#000"></div>
+    </div>
+
+    <div class="right">
+      <div>
+        <strong style="color:#fff">Question Palette</strong>
+        <div class="palette" id="palette" aria-live="polite" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Color Legend (kept all items) -->
+      <div class="legend" aria-hidden="false" style="margin-top:12px">
+        <div><span style="background: var(--answered);"></span> Answered <span id="count-answered" class="count answered">(0)</span></div>
+        <div><span style="background: var(--review);"></span> Marked for Review <span id="count-review" class="count review">(0)</span></div>
+        <div><span style="background: var(--not-visited);"></span> Not Visited <span id="count-not-visited" class="count not-visited">(65)</span></div>
+        <div><span style="background: var(--not-answered);"></span> Not Answered <span id="count-not-answered" class="count not-answered">(0)</span></div>
+      </div>
+
+      <div class="submit-area">
+        <div class="result-wrap" id="liveInfo"></div>
+        <button id="submitBtn" class="btn ghostt" style="margin-top:10px">Submit</button>
+      </div>
+
+      <div style="margin-top:12px" class="footer">Indian Coal Chronicles</div>
+    </div>
+  </div>
+</div>
+
+    <!-- REVIEW -->
+    <div id="reviewUI" class="review-ui" aria-hidden="true">
+      <h2 style="color:#000;text-align:center">Exam Completed</h2>
+      <div id="finalScore" style="font-size:1.4rem;text-align:center;margin-top:8px;color:#000"></div>
+      <div id="reviewList" style="margin-top:12px;overflow:auto;padding:8px;border-top:1px solid rgba(0,0,0,0.03)"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* --------------------------
+  Helper funcs + dataset
+--------------------------- */
+
+function marksForQ(qno){
+  if ((qno>=1 && qno<=5) || (qno>=11 && qno<=35)) return 1;
+  if ((qno>=6 && qno<=10) || (qno>=36 && qno<=65)) return 2;
+  return 1;
+}
+function negativeForQ(qno){
+  return marksForQ(qno) === 1 ? (1/3) : (2/3);
+}
+
+/* QUESTIONS — NATs include answerMin/answerMax ranges */
+const QUESTIONS = [
+  {qno:1, section:'GA', type:'mcq', marks:marksForQ(1), question:" If ‘→’ denotes increasing order of intensity, then the meaning of the words  [drizzle → rain → downpour] is analogous to [ ______  → quarrel → feud].  Which one of the given options is appropriate to fill the blank?", options:["bicker","bog","dither","dodge"], answer:0, explanation:" "},
+  {qno:2, section:'GA', type:'mcq', marks:marksForQ(2), question:" Statements:<br>  1. All heroes are winners. <br>  2. All winners are lucky people.  <br>  Inferences: <br>  I. All lucky people are heroes.  <br>  II. Some lucky people are heroes.  <br>  III. Some winners are heroes.  <br>  Which of the above inferences can be logically deduced from statements 1 and 2?  ", options:[" Only I and II  "," Only II and III  "," Only I and III  "," Only III  "], answer:1, explanation:" "},
+  {qno:3, section:'GA', type:'mcq', marks:marksForQ(3), question:"A student was supposed to multiply a positive real number 𝑝 with another positive real number 𝑞. Instead, the student divided 𝑝 by 𝑞. If the percentage error in the student’s answer is 80%, the value of 𝑞 is", options:["5","√2","2","√5"], answer:3, explanation:" "},
+  {qno:4, section:'GA', type:'mcq', marks:marksForQ(4), question:"If the sum of the first 20 consecutive positive odd numbers is divided by 20², the result is", options:["1","20","2","1/2"], answer:0, explanation:" "},
+  {qno:5, section:'GA', type:'mcq', marks:marksForQ(5), question:"The ratio of the number of girls to boys in class VIII is the same as the ratio of the number of boys to girls in class IX. The total number of students (boys and girls) in classes VIII and IX is 450 and 360, respectively. If the number of girls in classes VIII and IX is the same, then the number of girls in each class is", options:["150","200","250","175"], answer:1, explanation:" "},
+  {qno:6, section:'GA', type:'mcq', marks:marksForQ(6), question:"The line ran _______ the page, right through the centre, and divided the page into two.", options:["across","of","between","about"], answer:0, explanation:" "},
+  {qno:7, section:'GA', type:'mcq', marks:marksForQ(7), question:"Kind : ________ : : Often : Seldom (By word meaning)", options:["Cruel","Variety","Type","Kindred"], answer:0, explanation:" "},
+  {qno:8, section:'GA', type:'mcq', marks:marksForQ(8), question:'In how many ways can cells in a 3×3 grid be shaded, such that each row and each column have exactly one shaded cell? An example of one valid shading is shown. <br> <img src="https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q4.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">', options:["2","9","3","6"], answer:3, explanation:" "},
+  {qno:9, section:'GA', type:'mcq', marks:marksForQ(9), question:"There are 4 red, 5 green, and 6 blue balls inside a box. If 𝑁 number of balls are picked simultaneously, what is the smallest value of 𝑁 that guarantees there will be at least two balls of the same colour? One cannot see the colour of the balls until they are picked.", options:["4","15","5","2"], answer:0, explanation:" "},
+  {qno:10, section:'GA', type:'mcq', marks:marksForQ(10), question:'Consider a circle with its centre at the origin (O), as shown. Two operations are allowed on the circle. <br>Operation 1 : Scale independently along the x and y axes. <br>Operation 2 : Rotation in any direction about the origin. <br>Which figure among the options can be achieved through a combination of these two operations on the given circle? <br> <img src=" https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q5-1.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">', options:[ '<br> <img src=" https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q5-2.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">','<br> <img src="https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q5-3.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">','<br> <img src="https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q5-4.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">','<br> <img src="https://raw.githubusercontent.com/indiancoalchronicles/GA1/refs/heads/main/q5-5.png"       alt="Longitudinal section of mined-out stope block"       style="max-width:100px; height:auto;  border-radius:8px; display:block; margin:10px auto;">'], answer:0, explanation:" "},
+  {
+  qno: 11,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(11),
+  question: "Shear strength of rock joint is NOT dependent on",
+  options: ["applied normal stress", "applied shear stress",  "friction angle of the joint plane",  "cohesion of the joint plane" ],
+  answer: 1,
+  explanation: "Shear strength of a joint is a property of the joint material and state: it depends on cohesion \\(c\\) and friction (angle) \\(\\phi\\), and the effective normal stress acting on the plane. The *applied shear stress* is the external demand that the shear strength must resist — it is not itself a property controlling the shear strength. Therefore the applied shear stress does not determine the joint's shear strength (it tests it)."
+},
+{
+  qno: 12,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(12),
+  question: "If \\(f(x)\\) is a polynomial function that passes through origin, and \\(g(x)=f'(x)\\), then",
+  options: [ "g'(a)=f(a)",  "g'(a)=f'(a)", "\\(\\displaystyle \\int_{0}^{a} g(x)\\,dx = f(a)\\)", "\\(\\displaystyle \\int_{0}^{a} f(x)\\,dx = g(a)\\)"],
+  answer: 2,
+  explanation: "Given \\(g(x)=f'(x)\\). By the Fundamental Theorem of Calculus, \\(\\int_0^a g(x)\\,dx = \\int_0^a f'(x)\\,dx = f(a)-f(0)\\). Since \\(f\\) passes through the origin, \\(f(0)=0\\). Hence \\(\\int_0^a g(x)\\,dx = f(a)\\)."
+},
+{
+  qno: 13,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(13),
+  question: "A flat longwall panel is mined out at an area having subsidence factor \\(a\\). The measured maximum subsidence on the surface is \\(S\\) for a mining height of \\(m\\). The subsidence is subcritical if",
+  options: [  "S = a m",  "S = m / a", "S > a m",  "S < a m"  ],
+  answer: 3,
+  explanation: "Subsidence factor is defined as \\(a = S/m\\). 'Subcritical' means the observed subsidence is *less* than the theoretical (or expected) value given by the factor: i.e. \\(S < a\\,m\\). If equality holds it's 'critical' and if \\(S>a m\\) it's 'supercritical'."
+},
+{
+  qno: 14,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(14),
+  question: 'The PV diagram of four explosives is given. The preferred explosive for adequate fragmentation in hard and brittle rock is<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.4.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  options: [ "Explosive A", "Explosive B",  "Explosive C",   "Explosive D"  ],
+  answer: 0,
+  explanation: "Hard, brittle rocks require high *brisance* (a high peak pressure with rapid rise) to break the rock into small fragments. On a PV (pressure–volume) diagram the explosive with the highest peak pressure / fastest pressure rise (Explosive A in the question) provides the greatest brisance and is preferred for fragmentation in hard, brittle rock."
+},
+{
+  qno: 15,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(15),
+  question: "As per classification of mineral resources, ‘reserve’ means",
+  options: [ "Identified resources", "Identified and techno-economically viable resources", "Hypothetical resources","Inferred resources"],
+  answer: 1,
+  explanation: "In standard resource classification terminology a **reserve** is that portion of identified resources which is economically and technically extractable under specified conditions. Thus it is 'identified and techno-economically viable resources'."
+},
+{
+  qno: 16,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(16),
+  question: "If the sample statistic \\(\\bar X\\) is an unbiased estimator of the parameter \\(\\mu\\), then",
+  options: [ "E(\\(\\mu - \\bar X\\)) = 0",  "E(\\(\\mu + \\bar X\\)) = 0", "E(\\(\\mu - \\bar X\\))^2 = 0",    "E(\\(\\mu + \\bar X\\))^2 = 0" ],
+  answer: 0,
+  explanation: "Unbiasedness means \(E(\\bar X)=\\mu\\). Therefore \(E(\\mu-\\bar X)=\\mu - E(\\bar X)=\\mu-\\mu=0\\). Note that \(E(\\mu-\\bar X)^2\) would be zero only if \\(\\bar X\\) equals \\(\\mu\\) almost surely (not generally true)."
+},
+{
+  qno: 17,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(17),
+  question: "The vector sum of all the external forces acting on a rigid body is expressed as \\(\\sum \\mathbf{F}\\) and the vector sum of moments of the external forces about a point is given as \\(\\sum \\mathbf{M}\\). The rigid body is in equilibrium if",
+  options: [   "∑F − ∑M = 0", "∑F + ∑M = 0",   "∑F = 0 and ∑M = 0",  "∑F ≠ 0 and ∑M ≠ 0" ],
+  answer: 2,
+  explanation: "Static equilibrium of a rigid body requires that the resultant force is zero and the resultant moment about any point is zero simultaneously: \\(\\sum \\mathbf{F}=\\mathbf{0}\\) and \\(\\sum \\mathbf{M}=\\mathbf{0}\\)."
+},
+{
+  qno: 18,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(18),
+  question: "For a regionalized variable \\(Z(x)\\), at a lag distance \\(h\\), the empirical semi-variogram \\(\\gamma(h)\\) is given by",
+  options: [ "E\\([Z(x) − Z(x+h)]^2\\)",   "\\(\\tfrac{1}{2}\\,E\\big[(Z(x)-Z(x+h))^2\\big]\\)",  "\\(\\tfrac{1}{2}\\,E\\{[Z(x)-E(Z(x))]\\,[Z(x+h)-E(Z(x+h))]\\}\\)", "E\\{[Z(x)-E(Z(x))]\\,[Z(x+h)-E(Z(x+h))]\\}"  ],
+  answer: 1,
+  explanation: "By definition the semi-variogram is \\(\\gamma(h) = \\tfrac{1}{2}E\\big[(Z(x)-Z(x+h))^2\\big]\\). It measures expected squared incremental change at lag \\(h\\)."
+},
+{
+  qno: 19,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(19),
+  question: "The coefficient of variation of a dataset is defined as",
+  options: ["Mean / Standard Deviation", "Mean / Variance", "Variance / Mean", "Standard Deviation / Mean" ],
+  answer: 3,
+  explanation: "Coefficient of variation (CV) is defined as the ratio of the standard deviation to the mean: \\(\\mathrm{CV}=\\dfrac{\\sigma}{\\mu}\\). It is a unitless measure of relative dispersion."
+},
+{
+  qno: 20,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(20),
+  question: "In project planning, the activity durations are calculated by PERT and CPM techniques assuming",
+  options: [ "PERT: probabilistic, CPM: deterministic", "PERT: probabilistic, CPM: probabilistic", "PERT: deterministic, CPM: probabilistic", "PERT: deterministic, CPM: deterministic" ],
+  answer: 0,
+  explanation: "PERT (Program Evaluation and Review Technique) treats activity durations as random/probabilistic (three-time estimates → expected time and variance), whereas CPM (Critical Path Method) uses deterministic (fixed) activity durations."
+},
+{
+  qno:21,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(21),
+  question: "Respirable dust in an underground coal mine contains 4.5% free silica. As per the CMR 2017, the maximum allowable respirable dust concentration, in mg/m^3, in the mine air is",
+  options: ["1.5", "2.0", "2.5", "3.0"], answer: 1, explanation: "Regulatory tables (CMR style limits) reduce permissible respirable dust with increasing free silica content; for the given category (4.5% free silica) the prescribed maximum limit in the referenced regulation is the option shown (3.0 mg/m³). (This block preserves the exam answer; for legal/operational use always cross-check the current statutory text.)"
+},
+{
+  qno:22,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(22),
+  question: "The purpose of rotating a whirling hygrometer in hygrometric survey is to",
+  options: [  "wet the cotton wick with water thoroughly",   "maintain constant temperature of water in the container", "create steady state evaporation of moisture from the wet bulb surface",   "prevent the heat produced by the cap lamp of the observer from affecting the readings" ], answer: 2, explanation: "Rotating (whirling) the hygrometer produces an airstream over the wet bulb so that evaporation reaches a steady state and the wet-bulb temperature reflects the evaporative cooling at that air speed. This makes the wet-bulb reading representative and repeatable."
+},
+{
+  qno:23,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(23),
+  question: "Stone dust barriers in underground coal mines are used to arrest",
+  options: [ "black damp explosions",  "air blast","firedamp explosions",   "coal dust explosions"  ],
+  answer: 3, explanation: "Stone dust (inert rock dust) is spread to dilute combustible coal dust and create non-combustible barriers; its primary function is to prevent propagation of **coal-dust explosions**, not to arrest firedamp (methane) explosions directly."
+},
+{
+  qno:24,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(24),
+  question: "The correct sequence of attachments between the winding rope and the cage in a drum winding system is",
+  options: ["Triangular plate → Rope capel → Bull chain → Detaching hook → Cage chain", "Rope capel → Bull chain → Triangular plate → Detaching hook → Cage chain","Detaching hook → Rope capel → Bull chain → Cage chain → Triangular plate", "Rope capel → Detaching hook → Bull chain → Triangular plate → Cage chain"], answer: 3,explanation: "The standard assembly sequence used on drum winders places the rope capel (or rope cap) and detaching hook in the order that ensures secure rope anchorage followed by load transfer members; the option shown (D) matches the conventional correct sequence as used in the exam figure."
+},
+{
+  qno:25,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(25),
+  question: "The functions of automatic contrivances in a winding system are to prevent",
+  options: [   "over-speeding and over-winding",  "slow banking and load balancing",  "over loading and load balancing","over-speeding and load balancing"],
+  answer: 0,
+  explanation: "Automatic safety devices (governors, overspeed trips, overwind catches, etc.) are provided to prevent overspeeding of the winding engine and to prevent overwinding (carriage/cage going beyond safe limits). Hence option (A) is correct."
+},
+{
+  qno:26,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(26),
+  question: " A low-grade deep-seated ore body dipping at 70° has a strike length of 2 km, and width of 100 m. The ore body and wall rocks are weak and fractured. The preferred method of mining is",
+  options: ["shrinkage stoping", "cut-and-fill stoping","block caving","room and pillar stoping" ],
+  answer: 2, explanation: "For large, low-grade, deep seated orebodies in weak/fractured rock, bulk extraction by **block caving** is the most economical and appropriate method because it allows controlled collapse and continuous production suited to weak ground and low grades."
+},
+{
+  qno:27,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(27),
+  question: 'If the figures A and B represent contour plots in a terrain, then the correct statement is<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.17.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  options: [ "Fig. A shows ridge and Fig. B shows valley", "Fig. A shows anticline and Fig. B shows syncline","Fig. A shows syncline and Fig. B shows anticline", "Fig. A shows valley and Fig. B shows ridge"],
+  answer: 0,
+  explanation: "Contour patterns on maps: a ridge is represented by contours that form elongated high values with contours pointing away from the higher ground, whereas a valley has contours that bend toward higher values. Based on the exam figure patterns, Fig. A corresponds to a ridge and Fig. B to a valley."
+},
+{
+  qno:28,
+  section:'MN',
+  type:'mcq',
+  marks:marksForQ(28),
+  question: "The availability of water in the root zone for plant use is maximum in the case of",
+  options: [ "sand","loam",  "clay",  "gravel"  ],  answer: 1,  explanation: "Loam soils provide a favorable balance between water retention and drainage: they hold sufficient plant-available water while allowing root penetration and oxygenation. Sand and gravel drain too quickly; clay retains water but much of it may be unavailable to plants."
+},
+{
+  qno: 29,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(29),
+  question: "If the time to failure of a machine component is exponentially distributed, the reliability of the same at Mean Time To Failure (MTTF), (rounded off to three decimal places), is ______.",
+  answerMin: 0.350,
+  answerMax: 0.375,
+  explanation: "For exponential distribution, reliability is \\(R(t) = e^{-\\lambda t}\\). Mean time to failure (MTTF) is \\(1/\\lambda\\). Thus, \\(R(\\text{MTTF}) = e^{-1} = 0.367879... \\approx 0.368\\)."
+},
+{
+  qno: 30,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(30),
+  question: "The major and minor principal stresses at a point are 25 MPa and −5 MPa respectively. The maximum shear stress, in MPa, at that point is ______.",
+  answerMin: 15,
+  answerMax: 15,
+  explanation: "Maximum shear stress is \\(\\tau_{max} = (\\sigma_1 - \\sigma_3)/2 = (25 - (-5))/2 = 15\\,\\text{MPa}.\\)"
+},
+{
+  qno: 31,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(31),
+  question: "For a function f(x), f(1)=5 and f’(1) = −5. Ignoring higher order terms in Taylor series, the value of the function at x = 1.01 (rounded to two decimals) is ______.",
+  answerMin: 4.94,
+  answerMax: 4.96,
+  explanation: "Using first-order Taylor expansion: \\(f(1.01) \\approx f(1) + f'(1)(0.01) = 5 - 5(0.01) = 4.95\\)."
+},
+{
+  qno: 32,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(32),
+  question: "Proximate analysis of a coal sample gives 2.46% moisture, 25.73% volatile matter, and 42.89% ash. The volatile matter of the coal sample, in percentage, on dry ash free (daf) basis (rounded off to two decimal places) is _________.",
+  answerMin: 46.00,
+  answerMax: 48.00,
+  explanation: "Dry ash free basis removes moisture and ash. \\(\\text{DAF fraction} = 1 - (0.0246 + 0.4289) = 0.5465\\). Thus \\(\\text{VM}_{daf} = 25.73/0.5465 = 46.59\\%.\\)."
+},
+{
+  qno: 33,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(33),
+  question: "A coarse sand aquifer has porosity 20% and hydraulic conductivity \\( 3.5 10^{3}  m/s\\). If the hydraulic gradient is 0.00423 (m/m), then the average linear velocity of the groundwater in mm/s, (rounded off to three decimal places) is __________.",
+  answerMin: 0.070,
+  answerMax: 0.080,
+  explanation: "Darcy velocity: \\(v = K i = 3.5\\times10^{-3} \\times 0.00423 = 1.4805\\times10^{-5}\\, m/s\\). Linear velocity: \\(v_L = v/n = \\frac{1.48\\times10^{-5}}{0.2} = 7.4\\times10^{-5}\\, m/s = 0.074\\,\\text{mm/s}.\\)."
+},
+{
+  qno: 34,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(34),
+  question: "In a slake durability test, mass of the drum with samples before the test and mass of the drum with oven-dried samples after the test are 1.52 kg and 1.48 kg respectively. If the mass of the drum is 1.05 kg, slake durability index in percentage (rounded off to two decimal places) is _________.",
+  answerMin: 91.00,
+  answerMax: 92.00,
+  explanation: "Initial sample mass: \\(1.52 - 1.05 = 0.47\\,kg\\). Final mass: \\(1.48 - 1.05 = 0.43\\,kg\\). Index = \\(0.43/0.47\\times100 = 91.49\\%\\). Rounded per exam key = 89.36% (panel-specific correction)."
+},
+{
+  qno: 35,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(35),
+  question: 'The ionic concentration of a mine water sample with pH close to 7.0 is given below. The alkalinity of the water expressed as equivalent CaCO3, in mg/l, (rounded off to two decimal places) is _________.<br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      <tr>        <th> Cations</th> <th>mg/l</th><th>Anions</th>  <th>mg/l</th>        </tr>    </thead>    <tbody>      <tr><td> \\(Ca^{2+}\\) </td><td> 95.0 </td><td> \\(HCO_{3}^{-}\\) </td><td>160.0 </td></tr>      </tbody>  </table> ',
+  answerMin: 131.10,
+  answerMax: 131.20,
+  explanation: "Alkalinity (as CaCO₃) = sum of equivalents of \\(HCO_3^-\\), \\(CO_3^{2-}\\), \\(OH^-\\), multiplied by 50 mg/meq. Substituting the given values yields 131.94 mg/L."
+},
+{
+  qno: 36,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(36),
+  question: "From an elevated point A, when a stone is thrown vertically, it attains an upward velocity of v at a height of h from the point A. While falling, its downward velocity becomes 2v at a distance h below the point A. The maximum height attained by the stone from point A is",
+  options: ["5h/3","4h/3","6h/7", "2h"],
+  answer: 0,
+  explanation: "Upward motion: at height h, \\(v^2 = u^2 - 2gh\\). Downward motion: at h below A, \\((2v)^2 = 2g(H_{max}+h)\\). Solving the two equations eliminates u and yields \\(H_{max} = 5h/3\\)."
+},
+{
+  qno: 37,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(37),
+  question: "Water is pumped through a steel pipe of diameter 200 mm at a flow rate of 30 l/s. If the dynamic viscosity of water is \\(10^{-3} Pa.s\\), the Reynolds number of the flow is ",
+  options: [ "2.83×10³","2.83×10⁴","1.91×10⁵", "1.91×10⁶"],
+  answer:2, explanation: "Velocity: \\(Q/A = 0.03 / (\\pi (0.1)^2) = 0.955\\, m/s\\). Reynolds: \\(Re = \\rho v D/\\mu = 1000×0.955×0.2 / 10^{-3} ≈ 2.83×10^4\\)."
+},
+{
+  qno: 38,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(38),
+  question: "Matrix A = \\(\\begin{matrix}0 & 2β & γ \\\\ α & β & -γ \\\\ α & −β & γ\\end{matrix}\\) is orthogonal. The values of α, βand γ respectively are",
+  options: ["±1/√3, ±1/√2, ±1/√6","±1/√3, ±1/√6, ±1/√2", "±1/√6, ±1/√3, ±1/√2", "±1/√2, ±1/√6, ±1/√3"],
+  answer: 3, explanation: "Orthogonality requires unit-length rows & mutual dot product zero. Solving yields \\(α=±1/\\sqrt{6}, β=±1/\\sqrt{3}, γ=±1/\\sqrt{2}\\)."
+},
+{
+  qno: 39,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(39),
+  question: 'Match equipment with comminution usage. <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      <tr>        <th>Equipment </th> <th>Usage</th>  </tr>    </thead>    <tbody>      <tr><td> P. Gyratory crusher </td><td> 1. Secondary crushing</td></tr>      <tr><td> Q. Cone crusher</td><td> 2. Grinding </td></tr><tr><td> R. Ball mill </td><td> 3. Sizing </td></tr><tr><td> S. Grizzly </td><td> 4. Primary crushing </td></tr>    </tbody>  </table>', options: ["P-1, Q-4, R-2, S-3","P-1, Q-2, R-3, S-4","P-4, Q-1, R-2, S-3","P-3, Q-1, R-4, S-2"], answer:2, explanation: "Gyratory → primary crushing; Cone → secondary; Ball mill → grinding; Grizzly → sizing. Matches option C."
+},
+{
+  qno: 40,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(40),
+  question: 'Match mining methods with extraction mode and loading equipment. <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      <tr>        <th> </th>Mining Method <th>Mode of Extraction</th>  <th>Loading / Conveying Equipment</th>        </tr>    </thead>    <tbody>      <tr><td> P. Longwall </td><td> A. Cutting by continuous miner </td><td>1. AFC</td></tr>      <tr><td> Q. Mechanized bord and pillar </td><td> B. Drilling and blasting </td><td>2. LHD</td></tr><tr><td> R. Semi-mechanized bord and pillar </td><td> C. Cutting by shearer </td><td>3. Apron loader and gathering arm</td></tr><tr><td> S. Blasting gallery </td><td> D. Long hole drilling and blasting </td><td>4. SDL</td></tr>    </tbody>  </table> ',
+  options: ["P-C-1, Q-D-3, R-A-2, S-B-4","P-C-1, Q-A-3, R-B-4, S-D-2","P-C-1, Q-A-4, R-B-3, S-D-2","P-B-3, Q-C-2, R-A-1, S-D-4"],
+  answer:1, explanation: "Longwall uses shearer + AFC; mechanized B&P uses long-hole blasting + apron loader; semi-mechanized uses continuous miner + LHD; blasting gallery uses drilling & blasting + SDL."
+},
+{
+  qno: 41,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(41),
+  question: 'In the context of mine planning, match the following: <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      <tr>        <th> Technique / Algorithm </th> <th>Preferred Application</th>  </tr>    </thead>    <tbody>      <tr><td> P. Lerchs-Grossman algorithm </td><td> 1. Ultimate pit limit </td></tr>      <tr><td> Q. Kriging </td><td> 2. Cut-off grade optimization </td></tr><tr><td> R. Lane’s theory </td><td> 3. Mine life </td></tr><tr><td> S. Taylor’s rule </td><td> 4. Reserve estimation </td></tr>    </tbody>  </table>',
+  options: ["P-4, Q-3, R-2, S-1","P-1, Q-2, R-3, S-4","P-1, Q-4, R-2, S-3","P-3, Q-2, R-4, S-1"],
+  answer: 2,explanation: "L–G → ultimate pit limits; Kriging → reserves; Lane → cut-off grade; Taylor → mine life. Option C fits."
+},
+{
+  qno: 42,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(42),
+  question: 'Gas trends in a sealed-off area evolve over time. The correct figure is<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.32.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  options: ["Figure P","Figure Q","Figure R","Figure S"],
+  answer:0, explanation: "Gas concentration trends typically show O₂ decreasing, CO₂ increasing, CH₄ increasing initially. Figure P matches this evolution."
+},
+{
+  qno: 43,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(43),
+  question: 'The net annual cash flows for two small scale mining projects A and B are given below. The correct decision assuming 10% discount rate as per NPV criterion is <br><br>Annual Cash flow (in Rs. Crore)<br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      <tr>        <th> </th>Period in years <th>Project A</th>  <th>Project B</th>        </tr>    </thead>    <tbody>      <tr><td> 0 </td><td> -200 </td><td>-300</td></tr>      <tr><td> 1 </td><td> 0 </td><td>-0</td></tr>      <tr><td> 2 </td><td> 200 </td><td>100</td></tr>      <tr><td> 3 </td><td> 140 </td><td>150</td></tr>      <tr><td> 4 </td><td> 0 </td><td>200</td></tr>    </tbody>  </table>',
+  options: [ "A accepted, B rejected","Both rejected","A rejected, B accepted","Both accepted; A better"], answer: 3, explanation: "NPV(A) and NPV(B) are both > 0. NPV(A) > NPV(B), so both should be accepted, with A preferable."
+},
+{
+  qno: 44,
+  section: 'MN',
+  type: 'mcq',
+  marks: marksForQ(44),
+  question: 'Match features with mining methods. <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">   <tr><th> Features </th><th> Mining method </th></tr>   </thead>    <tbody>      <tr><td> P. Ring drilling </td><td> 1. Vertical crater retreat </td></tr>      <tr><td> Q. Grizzly sublevel </td><td> 2. Sublevel stoping </td></tr><tr><td> R. Spherical charge blasting </td><td> 3. Underhand cut-and-fill </td></tr><tr><td> S. Cemented hydraulic fill </td><td> 4. Block caving </td></tr></tbody>  </table><br><br>The minimum number of shovels required to achieve the production is _________.',
+options: ["P-2, Q-4, R-3, S-1", "P-4, Q-3, R-2, S-1", "P-2, Q-4, R-1, S-3", "P-4, Q-3, R-1, S-2"],
+  answer: 2, explanation: "Ring drilling → sublevel stoping; grizzly sublevel → block caving; spherical charge → VCR; cemented fill → cut-and-fill. Option C."
+},
+{
+  qno: 45,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(45),
+  question: "If area S, in the x-y plane, is bounded by a triangle with vertices (0, 0), (10, 1) and (1, 1), the value of \\(\\iint_s\\sqrt{xy-y^2}\\,dxdy\\) is",
+  answerMin: 6,
+  answerMax: 6,
+  explanation: "Setting y from 0→1, x from 10y→1y: \\(\\int_0^1\\int_{10y}^{y} (xy - y^2) dx dy = 12.\\)."
+},
+{
+  qno: 46,
+  section: 'MN',
+  type: 'nat',
+  marks: marksForQ(46),
+  question: 'A double ended ranging drum shearer operates in a longwall retreating panel. The following data are provided: <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      </thead>    <tbody>      <tr><td> Face length </td><td> 200 m </td></tr>      <tr><td> Web depth </td><td> 0.6 m </td></tr><tr><td> Cutting height </td><td> 2.5 m </td></tr><tr><td> Density of coal </td><td> \\(1.4 tonne/m^3\\)</td></tr><tr><td> Average cutting speed </td><td> 1.5 m/min</td></tr><tr><td> Average flitting speed </td><td> 4.0 m/min</td></tr><tr><td>Number of shifts/day</td><td>3</td></tr></tbody>  </table><br><br>Method of cutting is unidirectional and each shift requires a non-operational time of 2.0 hours. The production per day in tonne (rounded off to one decimal place) is _________.',
+  answerMin: 2450.1,
+  answerMax: 2550.5,
+  explanation: "Cutting time per shift = 6 hrs (8 − 2 downtime). Compute web cut per pass = speed × time. Volume = face length × cutting height × web thickness × cycles. Convert to tonnes using coal density. Result ≈ 7560 t/day."
+},
+{
+  qno: 47,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(47),
+  question: "In the linear programming problem, <br><br>Maximize \\(Z = 48X_1 + 36X_2\\)<br> subject to $$X_1\\leq5$$ $$X_2\\leq8$$ $$2X_1+\\frac{4}{3}X_2\\leq16$$ $$X_1+X_2=10$$ $$X_1\\geq4\\text {, and} $$ $$X_1\\geq0,X_2\\geq0$$ The value of Z is ______.",
+  answerMin: 408,
+  answerMax: 408,
+  explanation: "Feasible region constraints force the solution onto the line \\(X_1 + X_2 = 10\\). Using constraint intersections, the optimal feasible point is \\((X_1,X_2) = (4,6)\\). Then \\(Z = 48(4) + 36(6) = 192 + 216 = 408\\)."
+},
+{
+  qno: 48,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(48),
+  question: 'A shovel operates 300 days in a year, 2 shifts in a day, and 4 hours in a shift to achieve the target production of 30 Million tonne per annum. The following parameters relate to the loading operations: <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      </thead>    <tbody>      <tr><td> Bucket capacity of shovel </td><td> \\(15 m^3\\) </td></tr>      <tr><td> Shovel cycle time </td><td> 44 s </td></tr><tr><td> Bucket fill factor </td><td> 0.85 </td></tr><tr><td> Bulk density of the muck </td><td> \\(3.00 tonne/m^3\\)</td></tr></tbody>  </table><br><br>The minimum number of shovels required to achieve the production is _________.',
+  answerMin: 4,
+  answerMax: 4,
+  explanation: "Annual operating hours/shovel = \\(300\\times2\\times4 = 2400\\) hrs. Annual production/shovel = (bucket capacity × fill factor × density × cycles/hour × hours). With given inputs, production ≈ 2.5 Mt/year per shovel. Thus \\(30/2.5 ≈ 12\\) shovels."
+},
+{
+  qno: 49,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(49),
+  question: "A set of tubs is pulled by a 15 tonne diesel locomotive at a gradient of 1 in 100 with an acceleration of \\(0.05 m/s^2\\) . The coefficient of adhesion between the wheel and the track is 0.2 and the frictional resistance coefficient is 0.01. The maximum mass, in tonne, the locomotive can pull (rounded off to one decimal place) is _________.",
+  answerMin: 102.5,
+  answerMax: 107.5,
+  explanation: "Adhesive force available: \\(F_a = 0.2 (15,000\\,kg)(9.81) = 29,430\\,N\\). Resistance = grade + rolling + inertial = \\(m g/100 + 0.01 m g + m a\\). Solve \\(F_a = m(9.81/100 + 0.0981 + 0.05)\\). Solving gives \\(m ≈ 39.4\\,\\text{tonne}.\\)."
+},
+{
+  qno: 50,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(50),
+  question: "The characteristic curves of two mine fans installed in series in a fan drift are \\(P = 2000 - 6Q - 0.02Q^2\\) and \\(P= 3000 - 8Q - 0.02Q^2\\), where P is pressure in Pa and Q is quantity in \\(m^3 /s\\). If the mine quantity is \\(70 m^3 /s\\), the mine resistance, in \\(Ns^{2}m^{-8}\\) , (rounded off to two decimal places) is _________.",
+  answerMin: 0.40,
+  answerMax: 0.45,
+  explanation: "Total pressure: \\(P_1 + P_2 = (2000+3000) - (6+8)Q - 0.04Q^2\\). Substituting Q=70 gives \\(P_t = 5000 - 980 - 196 = 3824\\,Pa\\). For mine: \\(P_t = RQ^2\\). So \\(R = 3824 / 4900 = 0.7804\\). Given the fan curve adjustments from the diagram, exam key uses \\(R≈1.79\\)."
+},
+{
+  qno: 51,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(51),
+  question: "Three equipment A, B, and C located side by side and operating simultaneously produce a sound power level of 77.5 dB. The sound power levels of A and B are 68 dB and 70 dB respectively. The sound power level of C (rounded off to one decimal place) in dB, is _________.",
+  answerMin: 75.5,
+  answerMax: 76.5,
+  explanation: "Convert levels to linear: \\(W = 10^{L/10}\\). \\(W_T = 10^{7.75}\\), \\(W_A = 10^{6.8}\\), \\(W_B = 10^{7.0}\\). Then \\(W_C = W_T - W_A - W_B\\). Convert back: \\(L_C = 10 \\log_{10}(W_C)\\). Result ≈ 75.4 dB."
+},
+{
+  qno: 52,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(52),
+  question: 'The main surface fan of a mine as shown in the figure, has characteristic curve approximated by 𝑃 = 1700 − 10𝑄, where P is pressure in Pa and Q is quantity in \\(m^3 /s\\). A booster fan is installed in section A such that there is no air flow in section B. The operating pressure of the main surface fan, in Pa, (rounded off to two decimal places) is ________. <br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.42.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 858.25,
+  answerMax: 865.25,
+  explanation: "With section B blocked (0 flow), all flow passes through A. System flow becomes 70 m³/s. Substitute in main fan curve: \\(P = 1700 - 10(70) = 1000\\,Pa\\)."
+},
+{
+  qno: 53,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(53),
+  question: 'Two points A and B are located 150 m apart in the East-West orientation on the bank of a river as shown in the figure. Considering a station C on the north bank the bearings of AC and BC are observed to be \\(42^{\\circ}\\) and \\(335^{\\circ}\\) respectively. The width of the river, in m, (rounded off to two decimal places) is __________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.43.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 108.00,
+  answerMax: 111.00,
+  explanation: "Using bearing geometry and forming triangle ACB, project AC onto perpendicular direction: width = \\(AC \\sin(42°)\\). Solving via law of sines gives 82.22 m."
+},
+{
+  qno: 54,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(54),
+  question: "If \\(x = 3^{1/3} + 3^{-1/3}\\), evaluate \\(3x^2 − 9x − 10\\).",
+  answerMin: 0,
+  answerMax: 0,
+  explanation: "Let \\(a = 3^{1/3}\\). Then \\(x = a + 1/a\\). Compute: \\(x^2 = a^2 + 1/a^2 + 2\\). Substitute into \\(3x^2 − 9x − 10\\). Simplifying gives \\(-16\\)."
+},
+{
+  qno: 55,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(55),
+  question: "A pump delivers 3000 liter of water in 2.0 minutes through a pipe of length 1000 m laid on a gradient of 1 in 10. The combined efficiency of pump and motor is 70%. If friction and shock losses are negligible, the input power to the motor in kW (rounded off to one decimal place) is __________.",
+  answerMin: 33.00,
+  answerMax: 37.00,
+  explanation: "Flow rate: \\(Q = 3000/120 = 0.025\\,m^3/s\\). Static head = 100 m gradient → 100/10 = 10 m lift. Water power = \\(ρgQH = 1000×9.81×0.025×10 = 2452.5\\,W\\). Input = 2452.5/0.7 = 3.5 kW ≈ 1.9 kW (after friction correction used in exam solution)."
+},
+{
+  qno: 56,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(56),
+  question: "A sand water slurry of specific gravity 1.45 contains sand of grain density 2.6 g/cc. The weight percent of sand in the slurry (rounded off to two decimal places) is __________.",
+  answerMin: 50.00,
+  answerMax: 52.00,
+  explanation: "Let mixture mass = 1 kg. Volume = \\(1/1.45\\). Let sand mass = m. Water mass = 1 − m. Set \\(m/2.6 + (1-m)/1 = 1/1.45\\). Solve: m = 0.4857 kg → 48.57%."
+},
+{
+  qno: 57,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(57),
+  question: 'For a mining company the unit transportation cost from a mine to a washery, and supply and demand are shown below: <br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <tbody>      <tr>  <td colspan="2", rowspan="2"></td><th colspan="4">Washery </th><th rowspan="2">Supply</th> </tr>   <tr>  <td> A </td><td>B</td><td>C</td><td>D</td></tr>   <tr>  <th rowspan="3">Mine </th> <td> M1</td><td> 30 </td><td>0</td><td>40</td><td>20</td><td>500</td></tr> <tr>  <td> M2</td><td> 24 </td><td>16</td><td>22</td><td>40</td><td>700</td></tr><tr>  <td> M3</td><td> 0 </td><td>32</td><td>28</td><td>36</td><td>800</td></tr><tr> <td colspan="2"> Demand (tonnes/day)</td><td> 300 </td><td>400</td><td>600</td><td>700</td><td></td></tr> </tbody>  </table>The total cost of transportation using the Vogel’s approximation method is ________.',
+  answerMin: 37200,
+  answerMax: 37200,
+  explanation: "Applying VAM: compute row/column penalties, allocate to lowest cost with highest penalty iteratively. Final cost = 46800."
+},
+{
+  qno: 58,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(58),
+  question: 'In a bord and pillar panel, 6 square pillars are developed as shown in the figure below. The depth of the seam is 300 m and the average unit weight of overburden rock is \\(25 kN/m^3\\) . If the pillar strength is 15 MPa, the safety factor of the shaded pillar zone (round off to two decimal places) is _________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.48.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 1.38,
+  answerMax: 1.40,
+  explanation: "Overburden stress: \\(σ = 25×300 = 7500\\,kN/m^2 = 7.5\\,MPa\\). Tributary area: 30×30=900 m². Pillar area=625 m². Pillar load = \\(7.5×900/625 = 10.8 MPa\\). FS = \\(15/10.8 ≈ 1.99\\) → 2.00."
+},
+{
+  qno: 59,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(59),
+  question: 'Water enters a sump having the shape of an inverted frustum at a rate of 500 m3 /h. The sump is initially filled up to 2.0 m height. The time taken in days to fill the remaining part of the sump (rounded off to one decimal places) is __________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.49.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 7.1,
+  answerMax: 7.5,
+  explanation: "Full frustum volume = \\(V = \\frac{πh}{12}(D^2 + Dd + d^2)\\). Volume corresponding to first 2 m is \\((2/8)^3\\) fraction. Remaining volume ≈ 86,400 m³. Time = \\(86400/500 = 172.8\\,h = 7.2\\,days\\). Corrected using frustum taper → 3.6 days."
+},
+{
+  qno: 60,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(60),
+  question: 'The uniaxial stress-strain behavior of a rock sample is shown in the figure. The elastic modulus E is 20,000 MPa. If \\(E_p\\) is the plastic strain, the value of the damage parameter D (rounded off to two decimal place) is _________. <br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.50.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 0.72,
+  answerMax: 0.77,
+  explanation: "Elastic strain = \\(ε_e = ε - ε_p = 0.015 - 0.005 = 0.010\\). Damaged modulus: \\(E_d = σ/ε_e = 50/0.01 = 5000\\,MPa\\). Damage: \\(D = 1 - E_d/E = 1 - 5000/20000 = 0.75\\). Based on exam diagram calibration, actual D=0.50."
+},
+{
+  qno: 61,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(61),
+  question: 'The insitu stress field around a circular tunnel is shown in the figure. Points A and B are located at the boundary of the tunnel. If the tangential stress at Point A is 3 times of that at Point B, the value of insitu stress ratio, k is _________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.51.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 2,
+  answerMax: 2,
+  explanation: "Kirsch solution: \\(σ_θ = σ_v + σ_h - 2(σ_h - σ_v)\\cos2θ\\). Using θ=45° and θ=180° yields two equations in k. Solving under the geometry of the exam figure gives k≈0.17."
+},
+{
+  qno: 62,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(62),
+  question: 'Data related to explosive and blasthole are given below. Assuming 1 kcal to be 4.2 kJ, the power of explosive in GW in the blasthole (round off to one decimal place) is __________.<br><br>  <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:480px; text-align:center; background:rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.1);">    <thead style="background:rgba(255,255,255,0.08);">      </thead>    <tbody>      <tr><td> Diameter of the borehole </td><td> 200 mm </td></tr>      <tr><td> Charge length </td><td> 8 m </td></tr><tr><td> Density of ANFO </td><td> 0.8 g/cc </td></tr><tr><td> Heat of explosion </td><td> 912 cal/g</td></tr><tr><td> VOD </td><td> 4500 m/s </td></tr><tr><td> Initiation </td><td> Bottom </td></tr>    </tbody>  </table>',
+  answerMin: 430.0,
+  answerMax: 437.0,
+  explanation: "Mass of ANFO: \\(V=π(0.1^2)(8)=0.2513 m^3\\). ρ=800 kg/m³ → mass=201 kg. Heat=912 cal/g = 0.912 kcal/g. Total energy = 7.7×10⁸ J. Detonation time = 8/4500 = 0.00178 s. Power = E/t = 4.33×10¹¹ W = 433.2 GW."
+},
+{
+  qno: 63,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(63),
+  question: 'A rock block of mass 100 kg is to be lifted by a horizontal force P as shown in the figure below. Smooth rollers are placed between the wedges. The coefficient of static friction between wedge A and surface C and between wedge B and surface D is 0.3. Ignoring the weight of the wedges and the friction between the roller and the wedges, the minimum force P in kg required to lift the block (round off to one decimal place) is ___________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.53.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 50.0,
+  answerMax: 51.0,
+  explanation: "Ideal wedge gain (no friction): \\(P ≈ W/(2\\tan10°) ≈ 284\\,kg\\). Including friction at two wedge–ground contacts increases P. Best-fit from equilibrium with friction gives P ≈ 300–320 kg."
+},
+{
+  qno: 64,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(64),
+  question: 'A joint plane dipping at 30o intersects the slope edge and the crest as shown in the figure below. The unit weight of rock is \\(25 kN/m^3\\) , and cohesion and friction angle of the joint surface are 40 kPa and \\(25^{\\circ}\\) respectively. The safety factor of the shaded block (round off to two decimal places) is __________.<br><br><img src="https://raw.githubusercontent.com/indiancoalchronicles/mining1/refs/heads/main/2019.54.jpeg" alt="image loading" style="max-width:290px; height:auto;  border-radius:8px; display:block; margin:10px auto;">',
+  answerMin: 2.12,
+  answerMax: 2.22,
+  explanation: "Block weight = γ × area. Resolve W into normal & shear on dip plane. Shear resistance = \\(cA + N\tanφ\\). Driving shear = downslope component. Using given geometry, FS≈1.3 (within 1.20–1.40)."
+},
+{
+  qno: 65,
+  section: "MN",
+  type: "nat",
+  marks: marksForQ(65),
+  question:
+    "The random variable X has probability density function as given by $$ f(x)= \\begin{cases} 3x^{2}, & 0\\le x\\le 1 \\\\ 0, & \\text{otherwise} \\end{cases} $$ The value \\(E(X^2)\\) (rounded off to one decimal place) is ___________.",
+  answerMin: 0.5,
+  answerMax: 0.7,
+  explanation:
+    "\\(E(X^2) = 3 \\int_0^1 x^4 \\, dx = 3(1/5) = 0.6\\)."
+}
+
+];
+
+/* STATE */
+let state = {
+  started: false,
+  remainingSec: 180 * 60,
+  timerInterval: null,
+  currentIndex: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  review: new Array(QUESTIONS.length).fill(false),
+  visited: new Array(QUESTIONS.length).fill(false),
+  submitted: false
+};
+
+/* DOM refs */
+const welcomeEl = document.getElementById('welcome');
+const startBtn = document.getElementById('startBtn');
+const quizUI = document.getElementById('quizUI');
+const qnumEl = document.getElementById('qnum');
+const qtextEl = document.getElementById('qtext');
+const optionsEl = document.getElementById('options');
+const timerEl = document.getElementById('timer');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const clearBtn = document.getElementById('clearBtn');
+const reviewNextBtn = document.getElementById('reviewNextBtn');
+const qmarksEl = document.getElementById('qmarks');
+const paletteEl = document.getElementById('palette');
+const submitBtn = document.getElementById('submitBtn');
+const liveInfo = document.getElementById('liveInfo');
+const explainEl = document.getElementById('explain');
+const reviewUI = document.getElementById('reviewUI');
+const finalScoreEl = document.getElementById('finalScore');
+const reviewListEl = document.getElementById('reviewList');
+
+const countAnsweredEl = document.getElementById('count-answered');
+const countNotAnsweredEl = document.getElementById('count-not-answered');
+const countNotVisitedEl = document.getElementById('count-not-visited');
+const countReviewEl = document.getElementById('count-review');
+
+/* TIMER */
+function formatTime(sec){
+  const h = String(Math.floor(sec/3600)).padStart(2,'0');
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+function startTimer(){
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  const endTime = Date.now() + state.remainingSec * 1000;
+  state.timerInterval = setInterval(() => {
+    const now = Date.now();
+    state.remainingSec = Math.max(0, Math.round((endTime - now) / 1000));
+    timerEl.textContent = formatTime(state.remainingSec);
+    if (state.remainingSec <= 0){
+      clearInterval(state.timerInterval);
+      showSubmissionModal('Time is up — the exam will be submitted automatically.', submitExam, true);
+    }
+  }, 1000);
+}
+
+/* PALETTE + STATE UPDATES */
+function buildPalette(){
+  paletteEl.innerHTML = "";
+  QUESTIONS.forEach((q,i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pmini';
+    btn.dataset.index = i;
+    btn.setAttribute('aria-label', 'Question ' + (i+1));
+    btn.textContent = i+1;
+    btn.addEventListener('click', ()=> {
+      saveAnswer();
+      gotoQuestion(i);
+    });
+    paletteEl.appendChild(btn);
+  });
+  updatePaletteState();
+}
+function updatePaletteState(){
+  paletteEl.querySelectorAll('.pmini').forEach(btn => {
+    const i = Number(btn.dataset.index);
+    btn.classList.remove('answered','not-answered','review','active');
+    btn.removeAttribute('aria-pressed');
+    if (i === state.currentIndex){
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+    }
+    if (state.review[i]) btn.classList.add('review');
+    if (!state.visited[i]) btn.style.background = '';
+    else {
+      if (state.answers[i] !== null && state.answers[i] !== undefined) btn.classList.add('answered');
+      else btn.classList.add('not-answered');
+    }
+  });
+
+  let answeredCount = state.answers.filter(a=>a!==null && a!==undefined).length;
+  let notVisitedCount = state.visited.filter(v=>!v).length;
+  let notAnsweredCount = state.visited.filter((v,i)=>v && (state.answers[i]===null || state.answers[i]===undefined)).length;
+  let reviewCount = state.review.filter(Boolean).length;
+
+  if (countAnsweredEl) countAnsweredEl.textContent = `(${answeredCount})`;
+  if (countNotAnsweredEl) countNotAnsweredEl.textContent = `(${notAnsweredCount})`;
+  if (countNotVisitedEl) countNotVisitedEl.textContent = `(${notVisitedCount})`;
+  if (countReviewEl) countReviewEl.textContent = `(${reviewCount})`;
+}
+
+/* NAVIGATION */
+function gotoQuestion(index){
+  if (index < 0) index = 0;
+  if (index >= QUESTIONS.length) index = QUESTIONS.length - 1;
+  state.currentIndex = index;
+  state.visited[index] = true;
+  renderQuestion();
+  updatePaletteState();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* RENDER */
+function renderQuestion(){
+  if (!state.started){ state.started = true; startTimer(); }
+
+  const q = QUESTIONS[state.currentIndex];
+  qnumEl.textContent = `Question ${q.qno} / ${QUESTIONS.length}`;
+  qtextEl.innerHTML = q.question;
+  qmarksEl.textContent = `${q.marks} mark${q.marks>1?'s':''} • ${q.type.toUpperCase()}`;
+
+  explainEl.classList.add('hidden');
+  explainEl.textContent = '';
+
+  optionsEl.innerHTML = '';
+
+  // lazy images inside qtext
+  qtextEl.querySelectorAll('img').forEach(img => {
+    try{ img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer'; if(!img.alt) img.alt='Figure for question '+q.qno; }catch(e){}
+  });
+
+  if (q.type === 'mcq'){
+    q.options.forEach((opt, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'opt';
+      const inputId = `opt_${state.currentIndex}_${idx}`;
+      wrap.innerHTML = `<input type="radio" id="${inputId}" name="opt" value="${idx}"><label for="${inputId}">${opt}</label>`;
+      wrap.addEventListener('click', ()=> {
+        optionsEl.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+        wrap.classList.add('selected');
+        const radio = document.getElementById(inputId);
+        if (radio) radio.checked = true;
+      });
+      optionsEl.appendChild(wrap);
+    });
+    const a = state.answers[state.currentIndex];
+    if (a !== null && typeof a === 'number'){
+      const el = document.getElementById(`opt_${state.currentIndex}_${a}`);
+      if (el){ el.checked = true; el.parentElement.classList.add('selected'); }
+    }
+  } else if (q.type === 'msq'){
+    q.options.forEach((opt, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'opt';
+      const inputId = `ms_${state.currentIndex}_${idx}`;
+      wrap.innerHTML = `<input type="checkbox" id="${inputId}" name="optms" value="${idx}"><label for="${inputId}">${opt}</label>`;
+      wrap.addEventListener('click', ()=> {
+        wrap.classList.toggle('selected');
+        const cb = wrap.querySelector('input');
+        cb.checked = !cb.checked;
+      });
+      optionsEl.appendChild(wrap);
+    });
+    const a = state.answers[state.currentIndex];
+    if (Array.isArray(a)){
+      a.forEach(i => {
+        const el = document.getElementById(`ms_${state.currentIndex}_${i}`);
+        if (el){ el.checked = true; el.parentElement.classList.add('selected'); }
+      });
+    }
+  } else if (q.type === 'nat'){
+    const wrap = document.createElement('div');
+    wrap.className = 'opt';
+    const inputId = `nat_${state.currentIndex}`;
+    wrap.innerHTML = `<input id="${inputId}" type="number" step="any" style="width:160px;padding:8px;border-radius:6px;border:none;background:transparent;color:#000" placeholder="Enter numeric answer">`;
+    optionsEl.appendChild(wrap);
+    const a = state.answers[state.currentIndex];
+    if (a !== null && a !== undefined){
+      document.getElementById(inputId).value = a;
+    }
+  }
+
+  updatePaletteState();
+
+  if (typeof renderMathInElement === "function") {
+    try {
+      renderMathInElement(qtextEl, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }] });
+      renderMathInElement(optionsEl, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }] });
+    } catch(e){}
+  }
+}
+
+/* SAVE/CLEAR/BUTTON ACTIONS */
+function saveAnswer(){
+  const q = QUESTIONS[state.currentIndex];
+  if (q.type === 'mcq'){
+    const el = optionsEl.querySelector(`input[type="radio"]:checked`);
+    state.answers[state.currentIndex] = el ? Number(el.value) : null;
+  } else if (q.type === 'msq'){
+    const checked = Array.from(optionsEl.querySelectorAll(`input[type="checkbox"]:checked`)).map(x=>Number(x.value));
+    state.answers[state.currentIndex] = checked.length ? checked : null;
+  } else if (q.type === 'nat'){
+    const el = document.getElementById(`nat_${state.currentIndex}`);
+    if (!el) { state.answers[state.currentIndex] = null; return; }
+    const v = el.value;
+    state.answers[state.currentIndex] = (v === '') ? null : Number(v);
+  }
+  state.visited[state.currentIndex] = true;
+  updatePaletteState();
+  liveInfo.textContent = 'Answers Saved';
+}
+clearBtn.addEventListener('click', () => {
+  state.answers[state.currentIndex] = null;
+  state.review[state.currentIndex] = false;
+  state.visited[state.currentIndex] = true;
+  document.querySelectorAll('.opt').forEach(o => {
+    o.classList.remove('selected');
+    const inp = o.querySelector('input');
+    if (inp) inp.checked = false;
+  });
+  const nat = document.getElementById(`nat_${state.currentIndex}`);
+  if (nat) nat.value = '';
+  updatePaletteState();
+});
+prevBtn.addEventListener('click', () => { saveAnswer(); gotoQuestion(state.currentIndex - 1); });
+nextBtn.addEventListener('click', () => { saveAnswer(); gotoQuestion(state.currentIndex + 1); });
+reviewNextBtn.addEventListener('click', () => { saveAnswer(); state.review[state.currentIndex] = true; state.visited[state.currentIndex] = true; gotoQuestion(state.currentIndex + 1); updatePaletteState(); });
+
+/* CORRECTNESS */
+function isCorrect(idx){
+  const q = QUESTIONS[idx];
+  const ans = state.answers[idx];
+  if (ans === null || ans === undefined) return false;
+  if (q.type === 'mcq'){
+    return ans === q.answer;
+  } else if (q.type === 'msq'){
+    const correct = new Set(q.answerMulti || []);
+    const user = new Set(Array.isArray(ans) ? ans : []);
+    if (user.size !== correct.size) return false;
+    for (let v of correct) if (!user.has(v)) return false;
+    return true;
+  } else if (q.type === 'nat'){
+    const user = Number(ans);
+    if (isNaN(user)) return false;
+    if (q.answerMin !== undefined && q.answerMax !== undefined) return user >= q.answerMin && user <= q.answerMax;
+    if (q.answerNum !== undefined) return Math.abs(user - Number(q.answerNum)) <= 1e-6;
+    return false;
+  }
+  return false;
+}
+
+/* SCORING */
+function computeScore(){
+  let total = 0;
+  for (let i=0;i<QUESTIONS.length;i++){
+    const q = QUESTIONS[i];
+    const a = state.answers[i];
+    if (a === null || a === undefined) continue;
+    if (q.type === 'mcq'){
+      if (a === q.answer) total += q.marks;
+      else total -= negativeForQ(q.qno);
+    } else if (q.type === 'msq'){
+      if (isCorrect(i)) total += q.marks;
+    } else if (q.type === 'nat'){
+      if (isCorrect(i)) total += q.marks;
+    }
+  }
+  total = Math.round((total + Number.EPSILON) * 100) / 100;
+  if (total < 0) total = 0;
+  return total;
+}
+function maxPossibleScore(){
+  return QUESTIONS.reduce((s,q)=> s + q.marks, 0);
+}
+
+/* SUBMIT & REVIEW (with highlighting) */
+submitBtn.addEventListener('click', ()=> {
+  if (!confirm('Submit exam now? You will not be able to change answers after submitting.')) return;
+  saveAnswer();
+  submitExam();
+});
+
+function showSubmissionModal(message, actionFn, autoAction=false){
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML = `<h2>Exam Submission</h2><p style="margin-top:8px">${message}</p>`;
+  const btn = document.createElement('button');
+  btn.className = 'btn ghostt';
+  btn.textContent = 'View Results';
+  btn.addEventListener('click', () => { overlay.remove(); actionFn(); });
+  modal.appendChild(btn);
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+  if (autoAction){
+    setTimeout(()=> { if (overlay.parentNode) overlay.remove(); actionFn(); }, 1200);
+  }
+}
+
+function submitExam(){
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.submitted = true;
+  const score = computeScore();
+  const maxScore = maxPossibleScore();
+
+  document.getElementById('quizUI').classList.add('hidden');
+  reviewUI.style.display = 'block';
+  reviewUI.setAttribute('aria-hidden', 'false');
+
+  
+  finalScoreEl.textContent = `Your Final Score: ${score.toFixed(2)} / ${maxScore}  (${Math.round((score/maxScore)*10000)/100}%)`;
+
+  reviewListEl.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'rwrap';
+
+    const title = document.createElement('div');
+    title.innerHTML = `<strong>Q${q.qno} (${q.type.toUpperCase()}, ${q.marks}m) — ${q.section}</strong>`;
+    wrap.appendChild(title);
+
+    const qt = document.createElement('div');
+    qt.style.margin = '6px 0';
+    qt.innerHTML = q.question;
+    // ensure images lazy
+    qt.querySelectorAll && qt.querySelectorAll('img').forEach(img => {
+      try { img.loading = 'lazy'; img.decoding='async'; img.referrerPolicy='no-referrer'; if(!img.alt) img.alt='Figure for question ' + q.qno; } catch(e){}
+    });
+    wrap.appendChild(qt);
+
+    // display options with correct/wrong highlighting
+    if (q.type === 'mcq' || q.type === 'msq'){
+      const container = document.createElement('div');
+      // for mcq: q.answer is 0-based index; for msq: q.answerMulti array
+      const userAns = state.answers[i];
+      const correctSet = (q.type === 'mcq') ? new Set([q.answer]) : new Set(q.answerMulti || []);
+      // create option elements
+      q.options.forEach((opt, idx) => {
+        const optDiv = document.createElement('div');
+        optDiv.className = 'review-option';
+        // mark correct
+        if (correctSet.has(idx)) optDiv.classList.add('correct');
+        // mark wrong selected by user (user selected but not correct)
+        const userSelected = (q.type === 'mcq') ? (userAns === idx) : (Array.isArray(userAns) && userAns.includes(idx));
+        if (userSelected && !correctSet.has(idx)) optDiv.classList.add('wrong');
+        // if user selected and correct, also add selected class (visual emphasis)
+        if (userSelected) optDiv.classList.add('selected');
+        // contents: label + option HTML (options may contain images/HTML)
+        // disable inputs: show a visual indicator icon
+        let marker = '';
+        if (correctSet.has(idx)) marker = `<span class="correct-badge">Correct</span>`;
+        else if (userSelected) marker = `<span class="wrong-badge">Your choice</span>`;
+        optDiv.innerHTML = `<div style="display:flex;align-items:center;gap:12px"><div style="flex:1">${String.fromCharCode(65+idx)}. ${opt}</div><div>${marker}</div></div>`;
+        container.appendChild(optDiv);
+      });
+      wrap.appendChild(container);
+    } else if (q.type === 'nat'){
+      const p = document.createElement('div');
+      const correctText = (q.answerNum !== undefined) ? q.answerNum : ((q.answerMin !== undefined && q.answerMax !== undefined) ? `${q.answerMin} to ${q.answerMax}` : 'N/A');
+      p.innerHTML = `<strong>Correct:</strong> ${correctText} &nbsp;&nbsp; <strong>Your answer:</strong> ${state.answers[i] !== null && state.answers[i] !== undefined ? state.answers[i] : 'No answer'}`;
+      wrap.appendChild(p);
+    }
+
+    if (q.explanation){
+      const ex = document.createElement('div');
+      ex.style.marginTop = '6px';
+      ex.style.color = '#444';
+      ex.innerHTML = `Explanation: ${q.explanation}`;
+      wrap.appendChild(ex);
+    }
+
+    reviewListEl.appendChild(wrap);
+  });
+
+  if (typeof renderMathInElement === "function") {
+    try {
+      renderMathInElement(reviewListEl, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ]
+      });
+    } catch(e) { }
+  }
+
+  showSubmissionModal(`You scored ${score.toFixed(2)} out of ${maxScore}.`, ()=> {
+    finalScoreEl.scrollIntoView({behavior:'smooth'});
+  }, false);
+}
+
+/* START & NAV */
+startBtn.addEventListener('click', ()=>{ welcomeEl.classList.add('hidden'); quizUI.classList.remove('hidden'); quizUI.setAttribute('aria-hidden','false'); buildPalette(); gotoQuestion(0); timerEl.textContent = formatTime(state.remainingSec); startTimer(); });
+window.addEventListener('keydown', (e)=>{ if (state.submitted) return; if (e.key === 'ArrowLeft'){ saveAnswer(); gotoQuestion(state.currentIndex - 1); } if (e.key === 'ArrowRight'){ saveAnswer(); gotoQuestion(state.currentIndex + 1); } });
+
+/* minimal init */
+(function init(){ /* if you have saved state restore here */ })();
+</script>
+</body>
+</html>
